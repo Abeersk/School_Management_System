@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="logo-container">
+                <h1>School Management System</h1>
+                <p>Comprehensive solution for school administration</p>
+            </div>
+
+            <div class="portal-buttons">
+                <button class="portal-btn admin-btn" onclick="goToLogin('admin')">
+                    <span class="btn-icon">🎓</span>
+                    <span class="btn-text">Admin Portal</span>
+                </button>
+
+                <button class="portal-btn student-btn" onclick="goToLogin('student')">
+                    <span class="btn-icon">📚</span>
+                    <span class="btn-text">Student Portal</span>
+                </button>
+
+                <button class="portal-btn teacher-btn" onclick="goToLogin('teacher')">
+                    <span class="btn-icon">👨‍🏫</span>
+                    <span class="btn-text">Teacher Portal</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

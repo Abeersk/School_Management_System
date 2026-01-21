@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - School Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>SMS</h3>
+                <span>Dashboard</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+
+                <a href="#" class="nav-item" data-tab="students">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Students</span>
+                </a>
+
+                <a href="#" class="nav-item" data-tab="teachers">
+                    <span class="nav-icon">👨‍🏫</span>
+                    <span class="nav-text">Teachers</span>
+                </a>
+
+                <a href="#" class="nav-item" data-tab="library">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Library</span>
+                </a>
+
+                <a href="#" class="nav-item" data-tab="admin">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Admin</span>
+                </a>
+
+                <a href="#" class="nav-item logout-btn">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1>Dashboard</h1>
+                    <span class="role-badge" id="current-role">Admin</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper">
+                <!-- Home Tab -->
+                <div id="home" class="tab-content active">
+                    <div class="dashboard-grid">
+                        <div class="card stats-card">
+                            <div class="card-icon">👥</div>
+                            <div class="card-info">
+                                <h3>Total Students</h3>
+                                <p class="stat-number" id="total-students">0</p>
+                            </div>
+                        </div>
+
+                        <div class="card stats-card">
+                            <div class="card-icon">👨‍🏫</div>
+                            <div class="card-info">
+                                <h3>Total Teachers</h3>
+                                <p class="stat-number" id="total-teachers">0</p>
+                            </div>
+                        </div>
+
+                        <div class="card stats-card">
+                            <div class="card-icon">📚</div>
+                            <div class="card-info">
+                                <h3>Total Books</h3>
+                                <p class="stat-number" id="total-books">0</p>
+                            </div>
+                        </div>
+
+                        <div class="card stats-card">
+                            <div class="card-icon">⚙️</div>
+                            <div class="card-info">
+                                <h3>Total Admins</h3>
+                                <p class="stat-number" id="total-admins">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Tab -->
+                <div id="students" class="tab-content">
+                    <div class="section-header">
+                        <h2>Student Management</h2>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Add New Student</h3>
+                        <form id="add-student-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="student-name">Name:</label>
+                                    <input type="text" id="student-name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="student-email">Email:</label>
+                                    <input type="email" id="student-email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="student-class">Class:</label>
+                                    <input type="text" id="student-class" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="student-roll">Roll Number:</label>
+                                    <input type="text" id="student-roll" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Add Student</button>
+                        </form>
+                    </div>
+
+                    <div class="table-section">
+                        <h3>Students List</h3>
+                        <div class="table-container">
+                            <table id="students-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Class</th>
+                                        <th>Roll Number</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Student rows will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teachers Tab -->
+                <div id="teachers" class="tab-content">
+                    <div class="section-header">
+                        <h2>Teacher Management</h2>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Add New Teacher</h3>
+                        <form id="add-teacher-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="teacher-name">Name:</label>
+                                    <input type="text" id="teacher-name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="teacher-email">Email:</label>
+                                    <input type="email" id="teacher-email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="teacher-subject">Subject:</label>
+                                    <input type="text" id="teacher-subject" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="teacher-department">Department:</label>
+                                    <input type="text" id="teacher-department" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Add Teacher</button>
+                        </form>
+                    </div>
+
+                    <div class="table-section">
+                        <h3>Teachers List</h3>
+                        <div class="table-container">
+                            <table id="teachers-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Subject</th>
+                                        <th>Department</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Teacher rows will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Library Tab -->
+                <div id="library" class="tab-content">
+                    <div class="section-header">
+                        <h2>Library Management</h2>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Add New Book</h3>
+                        <form id="add-book-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="book-title">Title:</label>
+                                    <input type="text" id="book-title" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="book-author">Author:</label>
+                                    <input type="text" id="book-author" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="book-isbn">ISBN:</label>
+                                    <input type="text" id="book-isbn" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="book-category">Category:</label>
+                                    <input type="text" id="book-category" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Add Book</button>
+                        </form>
+                    </div>
+
+                    <div class="table-section">
+                        <h3>Books List</h3>
+                        <div class="table-container">
+                            <table id="books-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>ISBN</th>
+                                        <th>Category</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Book rows will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Tab -->
+                <div id="admin" class="tab-content">
+                    <div class="section-header">
+                        <h2>Admin Management</h2>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Add New Admin</h3>
+                        <form id="add-admin-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="admin-name">Name:</label>
+                                    <input type="text" id="admin-name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="admin-email">Email:</label>
+                                    <input type="email" id="admin-email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="admin-username">Username:</label>
+                                    <input type="text" id="admin-username" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="admin-role">Role:</label>
+                                    <select id="admin-role" required>
+                                        <option value="">Select Role</option>
+                                        <option value="super_admin">Super Admin</option>
+                                        <option value="admin">Admin</option>
+                                        <option value="moderator">Moderator</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Add Admin</button>
+                        </form>
+                    </div>
+
+                    <div class="table-section">
+                        <h3>Admins List</h3>
+                        <div class="table-container">
+                            <table id="admins-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Username</th>
+                                        <th>Role</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Admin rows will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
